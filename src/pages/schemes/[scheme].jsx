@@ -18,13 +18,15 @@ export const getServerSideProps = async (context) => {
   const { scheme } = context.query;
   const language = context.locale;
 
-  const url =
+  const baseUrl =
     "https://" +
     process.env.API_ENDPOINT +
     "finance-schemes?filters[scheme_link][$eq]=" +
     scheme +
     "&populate=deep";
-  const fullData = await getData(url, language);
+
+  const urlWithLocale = `${baseUrl}&locale=${language}`;
+  const fullData = await getData(urlWithLocale, language);
 
   if (fullData.meta.pagination.total != 1) {
     context.res.writeHead(307, { Location: "/not-found" });
@@ -331,4 +333,3 @@ export default function Scheme({ data, id, headerFooter, schemeMeta }) {
     </RootLayout>
   );
 }
-

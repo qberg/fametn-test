@@ -150,8 +150,10 @@ export async function getServerSideProps(context) {
   const agencyPath = "finance-scheme-implementing-agencies?fields[0]=name";
 
   // Get all categories and top schemes
-  const categoryUrl = "https://" + process.env.API_ENDPOINT + path;
-  const agencyUrl = "https://" + process.env.API_ENDPOINT + agencyPath;
+  const categoryUrl =
+    "https://" + process.env.API_ENDPOINT + path + "&locale=" + language;
+  const agencyUrl =
+    "https://" + process.env.API_ENDPOINT + agencyPath + "&locale=" + language;
 
   const agencyData = await getData(agencyUrl, language);
   const categoryData = await getData(categoryUrl, language);
@@ -448,4 +450,3 @@ export default function Schemes({
     </RootLayout>
   );
 }
-

@@ -3,6 +3,16 @@ const nextConfig = {
     locales: ["en", "ta"],
     defaultLocale: "en",
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: process.env.NEXT_PUBLIC_IMG_ENDPOINT.replace("https://", ""),
+        port: "",
+        pathname: "/uploads/**",
+      },
+    ],
+  },
 
   // =================================================================
   // SECURITY HEADERS - BACKUP AND ADDITIONAL PROTECTION
