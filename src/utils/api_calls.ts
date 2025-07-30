@@ -36,7 +36,7 @@ export const getData = async (url: string, language: String) => {
   // initialize response as null
   var response = null;
 
-  const addLocaleToUrl = (baseUrl: string, locale: string) => {
+  const addLocaleToUrl = (baseUrl: string, locale: String) => {
     const seperator = baseUrl.includes("?") ? "&" : "?";
 
     if (baseUrl.includes("locale=")) {
