@@ -42,7 +42,7 @@ export const getData = async (url: string, language: String) => {
     if (baseUrl.includes("locale=")) {
       return baseUrl.replace(/locale=[^&]*/, `locale=${locale}`);
     } else {
-      return `${baseUrl}${separator}locale=${locale}`;
+      return `${baseUrl}${seperator}locale=${locale}`;
     }
   };
 
