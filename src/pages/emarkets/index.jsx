@@ -29,10 +29,12 @@ export default function Emarkets({ news, data, headerFooter }) {
         images={data.image_gallery}
       />
       <ThreeChannel data={data.section_3} ctaEnabled={false} />
-      <UpcomingEvents
-        data={data.events.events.data.map((each) => each.attributes)}
-        meta={data.events}
-      />
+      {data.events && (
+        <UpcomingEvents
+          data={data.events.events.data.map((each) => each.attributes)}
+          meta={data.events}
+        />
+      )}
       <RecentBlogsGrid blogs={data.recent_blogs} />
       <Testimonials
         data={data.testimonials}
@@ -62,4 +64,3 @@ export async function getServerSideProps(context) {
     },
   };
 }
-

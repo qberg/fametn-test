@@ -71,12 +71,13 @@ export const getUpComingNEvents = async (language) => {
 
 export const parseMetaAndData = (upcomingEvents) => {
   const meta = {
-    supertitle_2: upcomingEvents.supertitle_2,
-    title_2: upcomingEvents.title_2,
-    description_2: upcomingEvents.description_2,
+    supertitle_2: upcomingEvents?.supertitle_2 || "",
+    title_2: upcomingEvents?.title_2 || "",
+    description_2: upcomingEvents?.description_2 || "",
   };
 
-  const data = upcomingEvents.events.data.map((each) => each.attributes);
+  const data =
+    upcomingEvents?.events?.data?.map((each) => each.attributes) || [];
   return {
     metaEvents: meta,
     upcomingEvents: data,
@@ -141,17 +142,17 @@ export const getEventSearchResults = async (
   categories,
   locations,
   startDate,
-  endDate
+  endDate,
 ) => {
   const allCategories = await getAllEventCategories(language);
   const allLocations = await getAllEventLocations(language);
   const allEvents = await getAllEvents(language);
 
   const filterCategories = new Set(
-    categories.filter((each) => allCategories.includes(each))
+    categories.filter((each) => allCategories.includes(each)),
   );
   const filterLocations = new Set(
-    locations.filter((each) => allLocations.includes(each))
+    locations.filter((each) => allLocations.includes(each)),
   );
 
   const filteredEvents = allEvents.filter((each) => {
@@ -170,7 +171,7 @@ export const getEventSearchResults = async (
 
   // sort by event.start_date in descending order
   const sortedSearchResults = searchedEvents.sort(
-    (a, b) => parseDate(b.start_date) - parseDate(a.start_date)
+    (a, b) => parseDate(b.start_date) - parseDate(a.start_date),
   );
 
   return sortedSearchResults;
