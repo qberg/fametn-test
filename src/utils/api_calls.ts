@@ -35,9 +35,22 @@ export const getData = async (url: string, language: String) => {
 
   // initialize response as null
   var response = null;
+
+  const addLocaleToUrl = (baseUrl: string, locale: string) => {
+    const seperator = baseUrl.includes("?") ? "&" : "?";
+
+    if (baseUrl.includes("locale=")) {
+      return baseUrl.replace(/locale=[^&]*/, `locale=${locale}`);
+    } else {
+      return `${baseUrl}${separator}locale=${locale}`;
+    }
+  };
+
+  const urlWithLocale = addLocaleToUrl(url, language);
+
   try {
     // try get for the specified language
-    response = await axios.get(url, {
+    response = await axios.get(urlWithLocale, {
       headers: {
         Authorization: `Bearer ${TOKEN}`,
       },
@@ -45,7 +58,8 @@ export const getData = async (url: string, language: String) => {
   } catch (error) {
     // fall back to english if the specified language is not available
     if (language != "en") {
-      response = await axios.get(url, {
+      const fallbackUrl = addLocaleToUrl(url, "en");
+      response = await axios.get(fallbackUrl, {
         headers: {
           Authorization: `Bearer ${TOKEN}`,
         },
@@ -55,4 +69,3 @@ export const getData = async (url: string, language: String) => {
   // return just the useful part
   return response?.data;
 };
-
