@@ -37,7 +37,7 @@ export async function getServerSideProps(context) {
     `populate[stats]=*&` +
     `populate[about]=*&`;
 
-  const countryRes = await getDataFromPath(countryPath);
+  const countryRes = await getDataFromPath(countryPath, language);
   const country = countryRes.data || [];
 
   const headerFooter = await getHeaderFooterData(language);

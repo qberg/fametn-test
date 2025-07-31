@@ -32,7 +32,7 @@ export async function getServerSideProps(context) {
     `populate[countries][populate][hero_image]=*&` +
     `populate[countries][populate][about]=*&`;
 
-  const regionsRes = await getDataFromPath(regionsPath);
+  const regionsRes = await getDataFromPath(regionsPath, language);
   const regions = regionsRes.data || [];
 
   return {

@@ -40,7 +40,7 @@ export const getData = async (url: string, language: String) => {
     const seperator = baseUrl.includes("?") ? "&" : "?";
 
     if (baseUrl.includes("locale=")) {
-      return baseUrl.replace(/locale=[^&]*/, `locale=${locale}`);
+      return baseUrl
     } else {
       return `${baseUrl}${seperator}locale=${locale}`;
     }
