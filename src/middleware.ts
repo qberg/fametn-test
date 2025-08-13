@@ -13,6 +13,32 @@ export function middleware(request: NextRequest) {
     },
   });
 
+  const setCookieHeader = response.headers.get("Set-Cookie");
+  if (setCookieHeader) {
+    const cookies = setCookieHeader.split(",").map((cookie) => {
+      let cookieStr = cookie.trim();
+
+      if (!cookieStr.toLowerCase().includes("samesite=")) {
+        cookieStr += "; SameSite=Strict";
+      }
+
+      if (
+        process.env.NODE_ENV === "production" &&
+        !cookieStr.toLowerCase().includes("secure")
+      ) {
+        cookieStr += "; Secure";
+      }
+
+      if (!cookieStr.toLowerCase().includes("httponly")) {
+        cookieStr += "; HttpOnly";
+      }
+
+      return cookieStr;
+    });
+
+    response.headers.set("Set-Cookie", cookies.join(", "));
+  }
+
   // =================================================================
   // SECURITY HEADERS - FIXING ALL AUDIT VULNERABILITIES
   // =================================================================
@@ -117,4 +143,3 @@ export function middleware(request: NextRequest) {
 
   return response;
 }
-
