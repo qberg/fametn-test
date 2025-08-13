@@ -43,6 +43,10 @@ const nextConfig = {
             key: "X-Frame-Options",
             value: "DENY",
           },
+          {
+            key: "Set-Cookie",
+            value: "SameSite=Strict; Secure; HttpOnly",
+          },
 
           // FIX #3: Content Security Policy (comprehensive version)
           {
